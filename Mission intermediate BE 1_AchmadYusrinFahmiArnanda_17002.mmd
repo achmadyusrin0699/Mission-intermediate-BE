@@ -1,0 +1,80 @@
+erDiagram
+    User ||--o{ Order : melakukan
+    User ||--o{ Review : memberikan
+    User ||--o{ Kelas_Saya : mempunyai
+    Order ||--|{ Pembayaran : memiliki
+    Kelas_Saya ||--|{ Produk_Kelas : terdaftar
+    Produk_Kelas |{--|| Kategori : dikelompokkan
+    Produk_Kelas |{--|| Pretest : memmiliki
+    Produk_Kelas |{--|| Modul_Kelas : memiliki
+    Modul_Kelas |{--|| Material : memiliki
+    Modul_Kelas |{--|| Tutor : mmengajar
+    Review |{--|| Produk_Kelas : memberikan
+
+User {
+    int user_id PK
+    string password
+    string email
+    string phone
+}
+
+Order {
+    int order_id PK
+    int user_id FK
+    date tanggal_order
+    int total_harga
+}
+
+Pembayaran {
+    int payment_id PK
+    int order_id FK
+    boolean metode_pembayaran
+}
+
+Review {
+    int user_id PK
+    int class_id FK
+    date tanggal_submit
+    string review
+}
+
+Kelas_Saya {
+    int class_id PK
+    int user_id FK
+}
+
+Produk_Kelas {
+    int class_id PK
+    int kategori_id FK
+    string nama_kelas
+    string description
+}
+
+Kategori {
+    int kategori_id PK
+    int class_id FK
+    string nama_kelasFK
+}
+
+Pretest {
+    int pretest_id PK
+    int user_id FK
+    int class_id FK
+}
+
+Modul_Kelas {
+    int mosul_id PK
+    int class_id FK
+}
+
+Tutor {
+    int tutor_id PK
+    string nama_tutor
+}
+
+Material {
+    int material_id PK
+    int modul_id FK
+    int class_id FK
+    string judul_modul
+}
